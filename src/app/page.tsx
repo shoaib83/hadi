@@ -1,103 +1,157 @@
-import Image from "next/image";
-
-export default function Home() {
+ export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main style={{ fontFamily: "Arial, sans-serif", background: "#f8f9fa" }}>
+      {/* Navbar */}
+      <header
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "20px 40px",
+          background: "#0056d2",
+          color: "#fff",
+        }}
+      >
+        <h1 style={{ fontSize: "26px", fontWeight: "bold" }}>Coursera Clone</h1>
+        <nav style={{ display: "flex", gap: "20px" }}>
+          <span style={{ cursor: "pointer" }}>Home</span>
+          <span style={{ cursor: "pointer" }}>Courses</span>
+          <span style={{ cursor: "pointer" }}>About</span>
+          <span style={{ cursor: "pointer" }}>Contact</span>
+        </nav>
+        <button
+          style={{
+            background: "#fff",
+            color: "#0056d2",
+            padding: "8px 16px",
+            borderRadius: "8px",
+            border: "none",
+            cursor: "pointer",
+            fontWeight: "bold",
+          }}
+        >
+          Sign In
+        </button>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Hero Section */}
+      <section
+        style={{
+          textAlign: "center",
+          padding: "60px 20px",
+          background: "linear-gradient(135deg, #0056d2, #0a66c2)",
+          color: "#fff",
+        }}
+      >
+        <h2 style={{ fontSize: "40px", fontWeight: "bold" }}>
+          Learn Without Limits 🚀
+        </h2>
+        <p style={{ fontSize: "18px", margin: "20px 0" }}>
+          Build skills with courses, certificates, and degrees online from
+          world-class universities and companies.
+        </p>
+        <input
+          type="text"
+          placeholder="What do you want to learn?"
+          style={{
+            padding: "12px",
+            borderRadius: "8px",
+            border: "none",
+            width: "300px",
+            marginRight: "10px",
+          }}
+        />
+        <button
+          style={{
+            padding: "12px 24px",
+            background: "#ffcc00",
+            border: "none",
+            borderRadius: "8px",
+            fontWeight: "bold",
+            cursor: "pointer",
+          }}
+        >
+          Search
+        </button>
+      </section>
+
+      {/* Popular Courses */}
+      <section
+        style={{
+          maxWidth: "1200px",
+          margin: "40px auto",
+          padding: "0 20px",
+        }}
+      >
+        <h3 style={{ fontSize: "28px", marginBottom: "20px" }}>
+          Popular Courses
+        </h3>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gap: "20px",
+          }}
+        >
+          {[
+            {
+              title: "Web Development",
+              uni: "University of London",
+              img: "https://dummyimage.com/400x200/0056d2/fff&text=Web+Development",
+            },
+            {
+              title: "Data Science",
+              uni: "Stanford University",
+              img: "https://dummyimage.com/400x200/0a66c2/fff&text=Data+Science",
+            },
+            {
+              title: "AI & Machine Learning",
+              uni: "DeepLearning.AI",
+              img: "https://dummyimage.com/400x200/003366/fff&text=AI+%26+ML",
+            },
+            {
+              title: "Digital Marketing",
+              uni: "Google",
+              img: "https://dummyimage.com/400x200/336699/fff&text=Marketing",
+            },
+          ].map((course, i) => (
+            <div
+              key={i}
+              style={{
+                background: "#fff",
+                borderRadius: "12px",
+                boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
+                overflow: "hidden",
+              }}
+            >
+              <img
+                src={course.img}
+                alt={course.title}
+                style={{ width: "100%", height: "auto" }}
+              />
+              <div style={{ padding: "15px" }}>
+                <h4 style={{ fontSize: "20px", fontWeight: "bold" }}>
+                  {course.title}
+                </h4>
+                <p style={{ color: "#555" }}>{course.uni}</p>
+              </div>
+            </div>
+          ))}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* Footer */}
+      <footer
+        style={{
+          background: "#002244",
+          color: "#fff",
+          textAlign: "center",
+          padding: "30px",
+          marginTop: "40px",
+        }}
+      >
+        <p>© 2025 Coursera Clone by Shoaib. All Rights Reserved.</p>
       </footer>
-    </div>
+    </main>
   );
 }
